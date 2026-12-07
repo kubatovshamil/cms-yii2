@@ -35,11 +35,11 @@ up: ## Собрать и запустить контейнеры
 	@echo "Сайт: http://localhost:$(APP_PORT)/"
 	@echo "CMS:  http://localhost:$(APP_PORT)/cms/"
 
-down: ## Остановить контейнеры (данные БД сохраняются)
-	$(COMPOSE) down
+down: ## Остановить контейнеры, включая Adminer (данные БД сохраняются)
+	$(COMPOSE) --profile tools down
 
-stop: ## Остановить контейнеры без удаления
-	$(COMPOSE) stop
+stop: ## Остановить контейнеры без удаления, включая Adminer
+	$(COMPOSE) --profile tools stop
 
 restart: ## Перезапустить PHP и Nginx
 	$(COMPOSE) restart php nginx
@@ -83,7 +83,7 @@ db-shell: ## MySQL-консоль приложения
 db-reset: ## Удалить БД и создать её заново (все данные будут потеряны!)
 	@read -r -p "Удалить базу данных и все данные? [y/N] " answer; \
 	if [ "$$answer" != "y" ] && [ "$$answer" != "Y" ]; then echo "Отменено."; exit 1; fi
-	$(COMPOSE) down -v
+	$(COMPOSE) --profile tools down -v
 	$(COMPOSE) up -d --build
 	$(COMPOSE) exec -T php php docker/php/init-db.php
 
