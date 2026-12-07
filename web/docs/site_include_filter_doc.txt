@@ -1,0 +1,5 @@
+<!-- Фильтр по каталогу -->
+<div class="col-md-6">
+    <?= $this->render('_filter_nav',['types'=>$types]) ?>
+</div>
+<!--/ Фильтр по каталогу -->

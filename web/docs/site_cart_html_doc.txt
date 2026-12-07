@@ -1,0 +1,13 @@
+<a class="cart-btn active" href="/cart/">
+    <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+    <div class="cart-block">
+        <div class="cart">
+            <div class="empty-count-text-info">
+                <span class="cart-products-count">
+                    <span class="bold">В корзине</span> 1 товар
+                </span>
+                <span class="cart-amount"> на 799 руб.</span>
+            </div>
+        </div>
+    </div>
+</a>

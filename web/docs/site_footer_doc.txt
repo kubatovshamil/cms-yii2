@@ -1,0 +1,17 @@
+<!-- Подвал сайта (footer) -->
+<footer class="footer">
+    <div class="container">
+        <ul class="pull-left stat_pages_list">
+            <? $stat_pages = \app\models\StaticPages::find()->where(['public'=>1])->all(); ?>
+            <? if($stat_pages){ ?>
+                <? foreach ($stat_pages as $stat_page){?>
+                    <li class="pull-left">
+                        <a href="<?= '/'.$stat_page->ident.'/' ?>"><?=$stat_page->title?></a>
+                    </li>
+                <? } ?>
+            <? } ?>
+        </ul>
+        <p class="pull-right"></p>
+    </div>
+</footer>
+<!--/ Подвал сайта (footer)-->

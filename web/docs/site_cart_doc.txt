@@ -1,0 +1,3 @@
+<!-- Корзина -->
+<div id="cart-block-widget" class="pull-right cart-block-wrap"><?= (new Cart())->init() ?></div>
+<!--/ Корзина -->

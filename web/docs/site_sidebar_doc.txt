@@ -1,0 +1,5 @@
+<!-- Сайдбар -->
+<div class="col-md-3">
+    <?= SideBar::widget() ?>
+</div>
+<!--/ Сайдбар -->

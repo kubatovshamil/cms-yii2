@@ -1,0 +1,45 @@
+<!-- Блок - Рекомендуем -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="recommend_header border-bottom flex-block"><div class="h4">Рекомендуем</div><a href="<?=$collection_link['url']?>" class="link">Смотреть все</a></div>
+        <div class="recommend_body">
+            <?php
+                $searchData = new ProductSearch();
+                $recommend_products = $searchData->search([
+                    'ProductSearch' => [
+                        'id_type' => $product->id_type,
+                        'visible' => 1,
+                        'id_my_collection' => $collection->id_collection,
+                        'id_sex' => $product->id_sex,
+                        'exclude' => $product->id_print,
+                    ]
+                ],8)->getModels();
+                if(!empty($recommend_products)){
+                    echo '<div class="recommend_thumb_carousel owl-carousel">';
+                    foreach ($recommend_products as $product){
+                        echo $this->render('@app/views/products/_product_thumb',[
+                            'product'=> $product
+                        ]);
+                    }
+                    echo '</div>';
+                    $this->registerCssFile('/libs/OwlCarousel2-2.3.4/dist/assets/owl.carousel.min.css');
+                    $this->registerJsFile('/libs/OwlCarousel2-2.3.4/dist/owl.carousel.min.js',[
+                        'depends' => [
+                            \yii\web\JqueryAsset::class
+                        ]
+                    ]);
+                    $this->registerJs("
+                        $('.recommend_thumb_carousel').owlCarousel({
+                            margin:15,
+                            loop:true,
+                            autoWidth:true,
+                            items:4,
+                            nav:true
+                        });
+                    ");
+                }
+            ?>
+        </div>
+    </div>
+</div>
+<!-- Блок - Рекомендуем -->

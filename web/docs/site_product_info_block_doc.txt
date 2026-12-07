@@ -1,0 +1,305 @@
+<!-- Блок размеры, печать, название, цена, кнопки заказа -->
+<div class="col-md-12 mb-15">
+    <?php $form = ActiveForm::begin(['action'=>'/cart/add/','method'=>'post']) ?>
+    <div class="p-product-info">
+        <h1 class="p-product-info-name" itemprop="name">
+            <?= $product->h1 ? $product->h1 : $this->title ?>
+        </h1>
+        <div class="product-price-block price-block">
+            <?php if($product->old_price){?>
+                <span class="old-price-data price price-old" data-old-price="<?=$product->old_price?>">
+                    <div class="number"><?= number_format($product->old_price,0,' ',' ') ?></div> ₽
+                </span>
+            <?php } ?>
+            <span class="price-data price" data-price="<?=$product->price?>">
+                <div class="number"><?= number_format($product->price,0,' ',' ') ?></div> ₽
+            </span>
+        </div>
+        <div class="premium-block">
+            <div class="row">
+                <?php if(!empty($premium_data['PremiumPrice']) && !in_array($product->id_type,$premium_data['PremiumPrice']['exclude'])){ ?>
+                    <?php
+                        $dop_types = $premium_data['PremiumPrice']['default'];
+                        if(in_array($product->id_type,array_keys($premium_data['PremiumPrice']['except']))){
+                            $dop_types = $premium_data['PremiumPrice']['except'][$product->id_type];
+                        }
+                    ?>
+                    <div class="col-md-12 mb-10">
+                        <ul>
+                            <li>
+                                <label class="premium_dop active">
+                                    <span>Обычная ткань</span>
+                                    <span>0 ₽</span>
+                                    <input class="premium_dop_inp" type="radio" name="product[dop]" value="0" data-premium-price="0" checked>
+                                </label>
+                            </li>
+                            <?php foreach ($dop_types as $dop_type => $price){ ?>
+                                <?php if($dop_type == 'premium'){ ?>
+                                <li>
+                                    <label class="premium_dop">
+                                        <span>Премиум ткань</span>
+                                        <span>+<?=$price?> ₽</span>
+                                        <input class="premium_dop_inp" type="radio" name="product[dop]" value='<?=json_encode([$dop_type=>$price])?>' data-premium-price="<?=$price?>">
+                                    </label>
+                                </li>
+                                <?php } elseif ($dop_type == 'lux'){ ?>
+                                <li>
+                                    <label class="premium_dop">
+                                        <span>Люкс ткань</span>
+                                        <span>+<?=$price?> ₽</span>
+                                        <input class="premium_dop_inp" type="radio" name="product[dop]" value='<?=json_encode([$dop_type=>$price])?>' data-premium-price="<?=$price?>">
+                                    </label>
+                                </li>
+                                <?php } elseif ($dop_type == 'sport'){ ?>
+                                <li>
+                                    <label class="premium_dop">
+                                        <span>Спорт ткань</span>
+                                        <span>+<?=$price?> ₽</span>
+                                        <input class="premium_dop_inp" type="radio" name="product[dop]" value='<?=json_encode([$dop_type=>$price])?>' data-premium-price="<?=$price?>">
+                                    </label>
+                                </li>
+                                <?php } ?>
+                            <?php } ?>
+                        </ul>
+                    </div>
+                <?php } ?>
+                <?php if(!empty($premium_data['HDPrice']) && !in_array($product->id_type,$premium_data['HDPrice']['exclude'])){ ?>
+                    <div class="col-md-12 mb-10">
+                        <ul>
+                            <li>
+                                <label class="product_hd active">
+                                    <span>SD печать
+                                        <span class="q_block q_block_left">?
+                                            <div class="q_block_content">
+                                                <ul>
+                                                    <li>Печать с высоким разрешением до 720 dpi в 4 прохода</li>
+                                                    <li>Изображение получается ярким и контрастным с насыщенными цветами.</li>
+                                                </ul>
+                                            </div>
+                                        </span>
+                                    </span>
+                                    <span>0 ₽</span>
+                                    <input class="product_hd_inp" type="radio" name="product[HD]" value="0" data-hd-price="0" checked>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="product_hd">
+                                    <span>HD печать
+                                        <span class="q_block q_block_middle">?
+                                            <div class="q_block_content">
+                                                <ul>
+                                                    <li>Печать с высоким разрешением до 1080 dpi в 8 проходов</li>
+                                                    <li>Изображение очень яркое, отличается повышенной контрастностью. Качество печати сравнимо с фотопечатью и позволяет различать полутона на ткани.</li>
+                                                </ul>
+                                            </div>
+                                        </span>
+                                    </span>
+                                    <span>+<?= $premium_data['HDPrice']['default']['hd'] ?> ₽</span>
+                                    <input class="product_hd_inp" type="radio" name="product[HD]" value='<?=json_encode(['HD'=>$premium_data['HDPrice']['default']['hd']])?>' data-hd-price="<?= $premium_data['HDPrice']['default']['hd'] ?>">
+                                </label>
+                            </li>
+                            <li>
+                                <label class="product_hd">
+                                    <span>Ultra HD печать
+                                        <span class="q_block q_block_right">?
+                                            <div class="q_block_content">
+                                               <ul>
+                                                   <li>Печать с самым высоким разрешением до 1440 dpi в 12 проходов.</li>
+                                                   <li>Максимальная яркость и контрастность изображения.</li>
+                                              </ul>
+                                            </div>
+                                        </span>
+                                    </span>
+                                    <span>+<?= $premium_data['HDPrice']['default']['uhd'] ?> ₽</span>
+                                    <input class="product_hd_inp" type="radio" name="product[HD]" value='<?=json_encode(['UHD'=>$premium_data['HDPrice']['default']['uhd']])?>' data-hd-price="<?= $premium_data['HDPrice']['default']['uhd'] ?>">
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                <?php } ?>
+            </div>
+        </div>
+        <div class="sizes-block">
+            <?php
+                $product_sizes = '';
+                if(!empty($print_sex['sizes'])){
+                    if($print_type->{$print_sex['sizes']}){
+                        $product_sizes = explode(',',$print_type->{$print_sex['sizes']});
+                    }
+                }
+            ?>
+            <div class="row">
+                <?php if(!in_array($product->id_type,[51,33,26])) { ?>
+                    <div class="col-md-12 mb-10">
+                        <?php if($product_sizes){ ?>
+                            <span class="sizes-block-title">Размеры</span>
+                            <span class="sizes-block-grid pull-right" data-toggle="modal" data-target="#sizes-grid-modal" data-sex="<?=$sex?>">Размерная сетка</span>
+                        <?php } ?>
+                    </div>
+                    <div class="col-md-12">
+                        <ul id="product-sizes-list" class="sizes-list">
+                            <?php if($product_sizes){ ?>
+                                <?php foreach ($product_sizes as $size){?>
+                                    <?php if(isset($sizes_arr[$size])){  ?>
+                                        <?php $size = (array) $sizes_arr[$size] ?>
+                                        <li class="size-item mb-15 pull-left jsClickSizeItem <?=$size['id_size'] == $default_size ? 'active' : ''?>">
+                                            <label for="size-<?=$size['id_size']?>">
+                                                <span class="size-caption" <?= !empty($size['rus_caption']) ?:'style="line-height: 46px;"' ?>><?= $size['caption'] ?></span>
+                                                <span><?= !empty($size['rus_caption']) ? $size['rus_caption'] : '' ?></span>
+                                                <input id="size-<?=$size['id_size']?>" name="product[id_size]" type="radio" class="product-size" data-caption="<?=$size['caption']?>" value="<?=$size['id_size']?>" <?=$size['id_size'] == $default_size ? 'checked' : ''?> style="display: none">
+                                            </label>
+                                        </li>
+                                    <?php } ?>
+                                <?php } ?>
+                            <?php } else { ?>
+                                <input class="product-size" type="radio" name="product[id_size]" style="display: none;" value="0" checked>
+                                <li>
+                                    <!-- блок если нет рамеров -->
+                                </li>
+                            <?php } ?>
+                        </ul>
+                    </div>
+                <?php } else if ($product->id_type == 26){ ?>
+                    <input class="product-size" type="radio" name="product[id_size]" style="display: none;" value="0" checked>
+                    <div class="col-md-12 mb-10">
+                        <span class="text-center color_name_text">Выберите цвет:
+                            <div id="color_name_block" class="color_name_block">
+                                <?php if($is_colors_arr){ ?>
+                                    <?= $colors_block_arr[0]['color_type'] == 6 ? 'Внутренний '.$colors_block_arr[0]['color_name'] : $colors_block_arr[0]['color_name'] ?>
+                                <?php } ?>
+                            </div>
+                        </span>
+                    </div>
+                    <div class="col-md-12">
+                        <ul id="product-color-list" class="colot-list">
+                            <?php if($is_colors_arr){?>
+                                <?php foreach ($colors_block_arr as $key => $value){ ?>
+                                    <li class="color-item color-item-<?=$value['color_type'] == 6 ? 'inside' : 'outside'?> <?= $key == 0 ? 'active' : '' ?>">
+                                        <label class="color-item-label" style="color:<?= $value['color'] ?>">
+                                            <input class="dop_color_inp" type="radio" data-type="<?=$value['color_type']?>" data-color="<?=$value['color_name']?>" data-name="<?= $value['color_type'] == 6 ? 'Внутренний '.$value['color_name'] : $value['color_name'] ?>" name="product[dop_color]" value='<?= json_encode([
+                                                'name'=>($value['color_type'] == 6 ? 'Внутренний '.$value['color_name'] : $value['color_name']),
+                                                'type'=>'2',
+                                                'cost'=>'0',
+                                                'color'=>$value['color_name'],
+                                                'color_type'=>$value['color_type']]) ?>'
+                                            >
+                                            <span class="color-icon"></span>
+                                            <span class="active-color"></span>
+                                        </label>
+                                    </li>
+                                <?php } ?>
+                            <?php } ?>
+                        </ul>
+                    </div>
+                <?php } else { ?>
+                    <?php
+                        $komplect_data = $api->request('getKomplectData',['id_product'=>$product->id_product_pb])->get();
+                        if(!empty($komplect_data)){
+                            foreach ($komplect_data as $list_i => $kd){
+                                $kd_type = \app\models\Types::findOne(['id_type'=>$kd['id_type']]);
+                                $kd_sizes = [];
+                                $kd_sex ='';
+                                if($kd['id_sex'] == '1'){
+                                    $kd_sex = 'wom';
+                                    $kd_sizes = explode(',',$kd_type->wom_sizes);
+                                }elseif ($kd['id_sex'] == '2'){
+                                    $kd_sex = 'men';
+                                    $kd_sizes = explode(',',$kd_type->men_sizes);
+                                }
+                                if(!empty($kd_sizes)){ ?>
+                                    <div class="col-md-12 mb-10">
+                                        <span class="sizes-block-title"><?= $kd_type->scaption; ?></span>
+                                        <span class="sizes-block-grid pull-right" data-toggle="modal" data-target="#sizes-grid-modal-<?=$kd['id_type']?>" data-sex="">Размерная сетка</span>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <ul id="product-sizes-list-<?=$list_i?>" class="sizes-list">
+                                            <?php foreach ($kd_sizes as $size){ ?>
+                                                <?php if(isset($sizes_arr[$size])){  ?>
+                                                    <?php $size = (array) $sizes_arr[$size] ?>
+                                                    <li class="size-item mb-15 pull-left jsClickSizeItem <?= $size['id_size'] == $default_size ? 'active' : '' ?>">
+                                                        <label for="size-<?=$kd['id_type'].'-'.$size['id_size']?>">
+                                                            <span class="size-caption" <?= !empty($size['rus_caption']) ?:'style="line-height: 46px;"' ?>><?= $size['caption'] ?></span>
+                                                            <span><?= !empty($size['rus_caption']) ? $size['rus_caption'] : '' ?></span>
+                                                            <input data-komplect="1" data-type="<?=$kd['id_type']?>" data-size="<?=$size['id_size']?>" id="size-<?=$kd['id_type'].'-'.$size['id_size']?>" name="product[id_size][<?=$kd['id_type']?>]" type="radio" class="product-size" data-caption="<?=$size['caption']?>" value="<?=$size['id_size']?>" <?= $size['id_size'] == $default_size ? 'checked' : '' ?> style="display: none">
+                                                        </label>
+                                                    </li>
+                                                <?php } ?>
+                                            <?php } ?>
+                                        </ul>
+                                    </div>
+                                    <div class="modal fade" id="sizes-grid-modal-<?=$kd['id_type']?>" role="dialog">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                                </div>
+                                                <div class="modal-body size-modal-body">
+                                                    <?php
+                                                        $src = ($kd_sex ? $kd_sex.'_' : '').$kd_type->part_art.'.jpg';
+                                                        $size_grid_image = '<img src="https://printbar.ru/images/themes/' . $src . '">';
+                                                    ?>
+                                                    <?= $size_grid_image ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            <?php } ?>
+                       <?php } ?>
+                    <?php } ?>
+                <?php } ?>
+            </div>
+        </div>
+        <div class="card-block">
+            <input type="hidden" name="product[id_product]" value="<?=$product->id_product?>">
+            <input type="hidden" name="product[id_product_pb]" value="<?=$product->id_product_pb?>">
+            <input type="hidden" name="product[id_sex]" value="<?=$product->id_sex?>">
+            <input type="hidden" name="product[sex_ident]" value="<?=$sex?>">
+            <input type="hidden" name="product[child]" value="">
+            <input type="hidden" name="product[price]" value="<?=$product->price?>">
+            <input type="hidden" name="product[old_price]" value="<?=$product->old_price?>">
+            <input type="hidden" name="product[count]" value="1">
+            <input type="hidden" name="product[title]" value="<?=$print_type['scaption'].' '.$print->caption?>">
+            <input type="hidden" name="product[art]" value="<?=$product->art?>">
+            <input type="hidden" name="product[m_photo]" value="<?=$product->m_photo?>">
+            <input type="hidden" name="product[id_type]" value="<?=$product->id_type?>">
+            <input type="hidden" name="product[komplect_data]" value='<?= $komplect_data ? json_encode($komplect_data) : '' ?>'>
+            <input type="hidden" name="product[komplect]" value='<?= $komplect_data ? 1 : 0 ?>'>
+            <input type="hidden" name="product[cup_min_image]" value="<?= $product->id_type == 26 && $main_min_image_color ? $main_min_image_color : '' ?>">
+            <?php
+                $komplect_size = false;
+                if($komplect_data){
+                    $komplect_size = [];
+                    foreach ($komplect_data as $k_data){
+                        $komplect_size[$k_data['id_type']] = $default_size;
+                    }
+                }
+            ?>
+            <div class="row">
+                <div class="col-md-6">
+                    <button type="button" class="btn btn-block btn-danger js-btn-oneClick"
+                            data-id="<?=$product->id_product?>"
+                            data-type="<?=$product->id_type?>"
+                            data-sex="<?=$product->id_sex?>"
+                            data-size=""
+                            data-dop="0"
+                            data-hd="0"
+                            data-dop_color="0"
+                            data-komplect='<?= $komplect_data ? 1 : 0 ?>'
+                            data-komplect_data='<?= $komplect_data ? json_encode($komplect_data) : '' ?>'
+                            data-cup_min_image="<?= $product->id_type == 26 && $main_min_image_color ? $main_min_image_color : '' ?>"
+                            data-komplect_size= '<?= $komplect_size ? json_encode($komplect_size) : '' ?>'
+                    >
+                        <i class="fa fa-hand-o-up" aria-hidden="true"></i> Заказать в 1 клик
+                    </button>
+                </div>
+                <div class="col-md-6">
+                    <button type="button" class="btn btn-block btn-danger js-btn-addCart" data-type="<?=$product->id_type?>">
+                        <i class="fa fa-shopping-cart" aria-hidden="true"></i> В корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <?php ActiveForm::end() ?>
+</div>
+<!--/ Блок размеры, печать, название, цена, кнопки заказа -->

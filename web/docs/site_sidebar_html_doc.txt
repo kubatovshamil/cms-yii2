@@ -1,0 +1,63 @@
+<div class="sidebar left-sidebar">
+   <div class="panel-group category-products" id="accordion">
+      <div class="sidebar-nav">
+         <div class="panel panel-default" data-prints="756">
+            <div class="panel-heading">
+               <h4 class="panel-title">
+                  <a data-toggle="collapse" data-parent="#accordion" href="#cat-id-1" class="1" aria-expanded="true">
+                     <span class="badge pull-right"><i class="fa fa-angle-down"></i></span>Спортивная одежда
+                  </a>
+              </h4>
+            </div>
+            <div id="cat-id-1" class="panel-collapse collapse in" aria-expanded="true" style="">
+               <div class="panel-body">
+                  <ul>
+                     <li data-prints="756"><a href="/products/sportivnaya_odezhda/">Все принты</a></li>
+                     <li data-prints="60">
+                        <!-- тег <a> может иметь классс .active или .no_active -->
+                        <a href="/products/sportivnye_kostyumy/">Спортивные костюмы</a>
+                     </li>
+                     <li data-prints="9"><a href="/products/shtany/">Штаны</a></li>
+                     <li data-prints="137"><a href="/products/shorty/">Шорты</a></li>
+                     <li data-prints="550"><a href="/products/futbolki/">Футболки</a></li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+         <div class="panel panel-default" data-prints="8">
+            <div class="panel-heading">
+               <h4 class="panel-title">
+                  <a data-toggle="collapse" data-parent="#accordion" href="#cat-id-6" class="1 collapsed" aria-expanded="false">
+                     <span class="badge pull-right"><i class="fa fa-angle-down"></i></span>Авто и мото
+                  </a>
+               </h4>
+            </div>
+            <div id="cat-id-6" class="panel-collapse collapse " aria-expanded="false">
+               <div class="panel-body">
+                  <ul>
+                     <li data-prints="8"><a href="/products/avtomobili/">Все принты</a></li>
+                     <li data-prints="8"><a href="/products/bmw/">BMW</a></li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+         <div class="panel panel-default" data-prints="8649">
+            <div class="panel-heading">
+               <h4 class="panel-title">
+                  <a data-toggle="collapse" data-parent="#accordion" href="#cat-id-8" class="1 collapsed" aria-expanded="false">
+                      <span class="badge pull-right"><i class="fa fa-angle-down"></i></span>Россия
+                  </a>
+               </h4>
+            </div>
+            <div id="cat-id-8" class="panel-collapse collapse " aria-expanded="false">
+               <div class="panel-body">
+                  <ul>
+                     <li data-prints="8649"><a href="/products/rossiya/">Все принты</a></li>
+                     <li data-prints="8649"><a href="/products/sssr/">СССР</a></li>
+                  </ul>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>

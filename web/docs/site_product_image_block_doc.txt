@@ -1,0 +1,55 @@
+<div class="row">
+    <!-- Мини картинки продукта размер 80x86   -->
+    <div class="col-md-2">
+        <div id="min-images-block" class="row">
+            <?php if($product->id_type != 26){ ?>
+                <div class="col-md-12 mb-15">
+                    <div class="min-image active jsClickImageView" data-image="<?= ThumbHelper::thumb(['image'=>$product->m_photo,'size'=>'580x0'])?>">
+                        <img src="<?= ThumbHelper::thumb(['image'=>$product->m_photo,'size'=>'80x0'])?>">
+                    </div>
+                </div>
+                <?php if(!empty($product->b_photo)){ ?>
+                    <?php foreach (ThumbHelper::bPhoto($product->b_photo,$product->id_sex) as $photo){ ?>
+                        <div class="col-md-12 mb-15">
+                            <div class="min-image jsClickImageView" data-image="<?= ThumbHelper::thumb(['image'=>$photo,'size'=>'580x0'])?>">
+                                <img src="<?= ThumbHelper::thumb(['image'=>$photo,'size'=>'80x0'])?>">
+                            </div>
+                        </div>
+                        <?php } ?>
+                    <?php } ?>
+            <?php } else { ?>
+                <?php if($is_group_images_data && !empty($group_images_data[$first_color_data['color_name']])) { ?>
+                    <?php $i = 0; ?>
+                    <?php foreach ($group_images_data[$first_color_data['color_name']] as $key => $image){?>
+                        <?php $col_data = ThumbHelper::getImageData($key,$images_data); ?>
+                        <?php if($col_data['type'] == $first_color_data['color_type']){?>
+                            <?php
+                                if($i == 0) {
+                                    $main_image_color = ThumbHelper::thumb(['image'=>$image,'size'=>'580x0']); $main_min_image_color = ThumbHelper::thumb(['image'=>$image,'size'=>'80x0']);
+                                }
+                            ?>
+                            <div class="col-md-12 mb-15">
+                                <div class="min-image <?= $i == 0 ? 'active' : '' ?> jsClickImageView" data-image="<?= ThumbHelper::thumb(['image'=>$image,'size'=>'580x0'])?>">
+                                    <img src="<?= ThumbHelper::thumb(['image'=>$image,'size'=>'80x0'])?>">
+                                </div>
+                            </div>
+                            <?php $i++; ?>
+                        <?php } ?>
+                    <?php } ?>
+                <?php } ?>
+            <?php } ?>
+        </div>
+    </div>
+    <!--/ Мини картинки продукта размер 80x86  -->
+    <!-- Главная картинки продукта размер 580x623 -->
+    <div class="col-md-10">
+        <div id="print-image" class="image-viewer">
+            <?php if($main_image_color){ ?>
+                <img src="<?= $main_image_color?>">
+            <?php } else { ?>
+                <img src="<?= ThumbHelper::thumb(['image'=>$product->m_photo,'size'=>'580x0'])?>">
+            <?php } ?>
+        </div>
+    </div>
+    <!--/ Главная картинки продукта размер 580x623 -->
+</div>

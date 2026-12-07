@@ -1,0 +1,124 @@
+<!-- Блок характеристики продукта -->
+<div class="col-md-12 mb-15">
+    <ul class="gender-tab product-description-tab">
+        <li class="tab active"><a data-toggle="tab" href="#prod-info">Информация</a></li>
+        <li class="tab"><a data-toggle="tab" href="#seller-guarantees">Гарантии продавца</a></li>
+    </ul>
+    <div class="tab-content">
+        <div id="prod-info" class="tab-pane fade in active">
+            <?php if($product->id_type == 26){?>
+            <table class="table">
+                <tr>
+                    <td width="150px">Тип изделия</td>
+                    <td>
+                        <a class="info_modal_show" data-content="
+                            <b>Кружка 3D</b><br>
+                            Классическая керамическая кружка с принтом, для повседневного использования - это стильный, красивый и оригинальный подарок для себя и друзей на любой праздник или даже без повода!<br>
+                            Белая внутри, с цветным ободком по краю и цветной ручкой на выбор.<br>
+                            Благодаря большому количеству цветовых решений, вы сможете гармонично подобрать цветовое оформление, соответствующее Вашему принту и вкусу в целом, создав гармоничную композицию, которая будет радовать вас своей оригинальностью.<br>
+                            Наши кружки отлично выдерживают высокие температуры различных напитков.
+                        " href="javascript://">Кружка 3D</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td width="150px">Объём</td>
+                    <td>300 мл</td>
+                </tr>
+                <tr>
+                    <td width="150px">Высота кружки</td>
+                    <td>95 мм</td>
+                </tr>
+                <tr>
+                    <td width="150px">Внешний диаметр</td>
+                    <td>83 мм</td>
+                </tr>
+                <tr>
+                    <td width="150px">Правила ухода</td>
+                    <td>
+                        <a class="info_modal_show" data-content="
+                            <b>Правила ухода</b><br>
+                            Изображение наносится сублимационным методом. Рисунок на кружке сохранится надолго при соблюдении правил эксплуатации:<br>
+                            1) Не допускается чистка абразивными материалами (металлические щетки и т.п.)<br>
+                            2) Мойте кружку вручную, избегайте использования посудомоечных машин
+                        " href="javascript://">Подробнее</a>
+                    </td>
+                </tr>
+            </table>
+            <?php }else if(in_array($product->id_type,[51,33])){ ?>
+                <table class="table">
+                    <tr>
+                        <td width="150px">Качество</td>
+                        <td>Экологичная HD печать</td>
+                    </tr>
+                    <tr>
+                        <td width="150px">Принт</td>
+                        <td>Выдерживает неограниченное количество стирок</td>
+                    </tr>
+                    <tr>
+                        <td width="150px">Производство </td>
+                        <td>48 часов</td>
+                    </tr>
+                </table>
+            <?php } else { ?>
+                <?php
+                    $characteristics = Characteristics::find()
+                        ->select([
+                            CharacteristicsType::tableName().'.title',
+                            CharacteristicsType::tableName().'.ident',
+                            CharacteristicsType::tableName().'.description',
+                            CharacteristicsType::tableName().'.is_array',
+                        ])
+                        ->leftJoin(CharacteristicsType::tableName(),Characteristics::tableName().'.id_characteristics_type='.CharacteristicsType::tableName().'.id')
+                        ->where(['id_type'=>$product->id_type,'active'=>1])
+                        ->orderBy([CharacteristicsType::tableName().'.sort'=>SORT_ASC])
+                        ->asArray()
+                        ->all();
+                ?>
+                <table class="table">
+                    <?php if($characteristics){ ?>
+                        <?php foreach ($characteristics as $characteristic){ ?>
+                            <?php if(!empty($characteristic['description'])){ ?>
+                                <?php if($characteristic['description'] && !$characteristic['is_array']){ ?>
+                                    <tr>
+                                        <td width="150px"><?= $characteristic['title'] ?></td>
+                                        <td><?= $characteristic['description'] ?></td>
+                                    </tr>
+                                <?php } else { ?>
+                                    <?php $params_arr = unserialize($characteristic['description']); ?>
+                                    <?php foreach ($params_arr as $key => $value){?>
+                                        <tr>
+                                            <td width="150px"><?= $value['name'] ?></td>
+                                            <td><?= $value['text'] ?></td>
+                                        </tr>
+                                    <?php } ?>
+                                <?php } ?>
+                            <?php } ?>
+                        <?php } ?>
+                    <?php } else { ?>
+                        <tr>
+                            <td width="150px">Качество</td>
+                            <td>Экологичная HD печать</td>
+                        </tr>
+                        <tr>
+                            <td width="150px">Принт</td>
+                            <td>Выдерживает неограниченное количество стирок</td>
+                        </tr>
+                        <tr>
+                            <td width="150px">Производство </td>
+                            <td>48 часов</td>
+                        </tr>
+                    <?php } ?>
+                </table>
+            <?php } ?>
+        </div>
+        <div id="seller-guarantees" class="tab-pane fade">
+            <table class="table">
+                <tr><td>Принт не выцветает даже после 300 стирок</td></tr>
+                <tr><td>Легкий обмен и возврат в течение 7 дней</td></tr>
+                <tr><td>Полный возврат, если вы не получили товар</td></tr>
+                <tr><td>Быстрая доставка по РФ и СНГ</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+<!--/ Блок характеристики продукта -->

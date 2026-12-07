@@ -1,0 +1,80 @@
+<!-- Принт на других изделиях -->
+<div class="col-md-10">
+    <h3 class="product-other-title">Смотрите принт "<?= $print->caption ?>" на других изделиях:</h3>
+    <?php
+        $other_sex = \app\models\PrintProducts::find()->where([
+            'id_print' => $product->id_print,
+            'id_sex'  => [1,2],
+            'id_type' => $product->id_type
+        ])->all();
+        $other_sex_arr = [];
+        if($other_sex){
+            foreach ($other_sex as $other){
+                $other_sex_arr[$other->id_sex] = $other;
+            }
+        }
+    ?>
+    <?php if($other_sex){ ?>
+        <?php $sex = !$sex ? 'men' : $sex; ?>
+        <ul class="gender-tab">
+            <?php if(isset($other_sex_arr[2])){ ?>
+                <?php $o_s = ThumbHelper::getType($types,$other_sex_arr[2]->id_type) ?>
+                <li class="tab <?= $sex && $sex === 'men' ? 'active' : '' ?>">
+                    <a href="/product/men/<?= $other_sex_arr[2]->url ? $other_sex_arr[2]->url : $other_sex_arr[2]->ident ?>/">Мужчинам</a>
+                </li>
+            <?php } ?>
+            <?php if(isset($other_sex_arr[1])){ ?>
+                <?php $o_s = ThumbHelper::getType($types,$other_sex_arr[1]->id_type) ?>
+                <li class="tab <?= $sex && $sex === 'woman' ? 'active' : '' ?>">
+                    <a href="/product/woman/<?= $other_sex_arr[1]->url ? $other_sex_arr[1]->url : $other_sex_arr[1]->ident ?>/">Женщинам</a>
+                </li>
+            <?php } ?>
+            <?php if(isset($other_sex_arr[2]) && $print->is18plus == 0){ ?>
+                <?php $o_s = ThumbHelper::getType($types,$other_sex_arr[2]->id_type) ?>
+                <?php if($o_s->children_sizes){ ?>
+                    <li class="tab <?= $sex && $sex === 'boy' ? 'active' : '' ?>">
+                        <a href="/product/boy/<?= $other_sex_arr[2]->url ? $other_sex_arr[2]->url : $other_sex_arr[2]->ident ?>/">Мальчикам</a>
+                    </li>
+                <?php } ?>
+            <?php } ?>
+            <?php if(isset($other_sex_arr[1]) && $print->is18plus == 0){ ?>
+                <?php $o_s = ThumbHelper::getType($types,$other_sex_arr[1]->id_type) ?>
+                <?php if($o_s->children_sizes){ ?>
+                    <li class="tab <?= $sex && $sex === 'girl' ? 'active' : '' ?>">
+                        <a href="/product/girl/<?= $other_sex_arr[1]->url ? $other_sex_arr[1]->url : $other_sex_arr[1]->ident ?>/">Девочкам</a>
+                    </li>
+                <?php } ?>
+            <?php } ?>
+        </ul>
+    <?php } ?>
+    <?php
+        $sex_str_arr = [
+            'boy' => 2,
+            'men' => 2,
+            'girl' => 1,
+            'woman' => 1
+        ];
+        $other_types = \app\models\PrintProducts::find()->where([
+            'id_print' => $print->id_print,
+            'id_sex' => $sex && in_array($sex,array_keys($sex_str_arr)) ? $sex_str_arr[$sex] : $product->id_sex
+        ])->groupBy(['id_type'])->all();
+    ?>
+    <?php if($other_types){ ?>
+        <ul class="gender-tab">
+            <?php foreach ($other_types as $other_type){ ?>
+                <li class="tab <?= $other_type->id_type == $product->id_type ? 'active' : '' ?>">
+                    <?php
+                        $url = '/product';
+                        if($sex && in_array($sex,array_keys($sex_str_arr))){
+                            $url .= '/'.$sex;
+                        }
+                        $url .=  $other_type->url ? '/'.$other_type->url : '/'.$other_type->ident;
+                        $url = rtrim($url,'/').'/';
+                    ?>
+                    <a href="<?= $url ?>"><?= ThumbHelper::getType($types,$other_type->id_type)['caption'] ?></a>
+                </li>
+            <?php } ?>
+        </ul>
+    <?php } ?>
+</div>
+<!--/ Принт на других изделиях -->
