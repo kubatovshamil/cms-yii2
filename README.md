@@ -92,7 +92,3 @@ web/           точка входа и публичные ресурсы
 ## Документация
 
 - [Yii 2 Guide](https://www.yiiframework.com/doc/guide/2.0/ru)
-
-## Лицензия
-
-BSD-3-Clause — см. [LICENSE.md](LICENSE.md).
